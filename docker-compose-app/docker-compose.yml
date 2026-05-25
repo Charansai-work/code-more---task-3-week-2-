@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+
+  # ── Web Application (Flask) ──────────────────────────────
+  web:
+    build: .
+    container_name: flask_app
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis
+    environment:
+      - FLASK_ENV=development
+    volumes:
+      - .:/app
+    restart: unless-stopped
+
+  # ── Redis Database ───────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: redis_db
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+# ── Named Volumes ────────────────────────────────────────
+volumes:
+  redis_data:
